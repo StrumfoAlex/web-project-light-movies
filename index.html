@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light Movies</title>
+    <link rel="icon" href="images/iconita.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/movies.css">
+    <link rel="stylesheet" href="css/shows.css">
+</head>
+<body class="dark">
+
+    <nav class="navbar">
+        <div class="navbar-logo">🎬 Light Movies</div>
+    
+        <div class="menu-toggle" id="menu-toggle">
+          ☰
+        </div>
+    
+        <ul class="navbar-links" id="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#Popular">Trending</a></li>
+          <li><a href="#Movies">Movies</a></li>
+          <li><a href="#TVShows">TV Shows</a></li>
+          <li><a href="descriptions.php">Film Descriptions</a></li>
+          <li><a href="watchlist.php" id="lista">Watchlist</a></li>
+        </ul>
+    
+        <div class="navbar-right">
+          <div class="navbar-search">
+            <input type="text" placeholder="Search movies..." />
+          </div>
+          <div id="auth-button-container">
+            <button class="login-btn">Login</button>
+          </div>
+          <button class="theme-toggle" id="theme-toggle">🌙</button>
+        </div>
+    </nav>
+    
+    <script>
+        function updateAuthButton() {
+            fetch('php/check_session.php')
+                .then(response => response.json())
+                .then(data => {
+                    const authButtonContainer = document.getElementById('auth-button-container');
+                    authButtonContainer.innerHTML = '';
+
+                    if (data.loggedIn) {
+                        const logoutLink = document.createElement('a');
+                        logoutLink.href = 'php/logout.php';
+                        logoutLink.textContent = 'Logout';
+                        logoutLink.classList.add('login-btn');
+                        authButtonContainer.appendChild(logoutLink);
+                    } else {
+                        const loginLink = document.createElement('a');
+                        loginLink.href = 'login.html';
+                        loginLink.textContent = 'Login';
+                        loginLink.classList.add('login-btn');
+                        authButtonContainer.appendChild(loginLink);
+                    }
+                })
+                .catch(error => {
+                    console.error('Eroare la verificarea sesiunii:', error);
+                    const loginLink = document.createElement('a');
+                    loginLink.href = 'login.html';
+                    loginLink.textContent = 'Login';
+                    loginLink.classList.add('login-btn');
+                    authButtonContainer.appendChild(loginLink);
+                });
+        }
+
+        window.onload = updateAuthButton;
+    </script>
+
+    <br>
+
+    <!-- Featured Movie Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="welcome">
+                <h1 id="home">Welcome to Light Movies</h1>
+                <p>Your one-stop destination for all the latest movies! Here you can find descriptions for all the movies featured below and can add them to watchlist.</p>
+                <br>
+                <button class="allFilms" onclick="goToFilms()">See the descriptions</button>
+            </div>
+        </div>
+    </section>
+  
+    <!-- Movie Cards Section -->
+    <section class="movie-grid" id="Popular">
+        <h2>Popular Now</h2>
+        <div class="grid">
+            <div class="movie-card1" id="1">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Breaking Bad Poster" />
+                <h3>Breaking Bad</h3>
+                <p>⭐ 9.5</p>
+            </div>
+            <div class="movie-card1" id="2">
+                <img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/invincible_2021.png" alt="Invincible Poster" />
+                <h3>Invincible</h3>
+                <p>⭐ 8.7</p>
+            </div>
+            <div class="movie-card1" id="3">
+                <img src="https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@._V1_FMjpg_UX1000_.jpg" alt="The Dark Knight" />
+                <h3>The Dark Knight</h3>
+                <p>⭐ 9.0</p>
+            </div>
+        </div>
+        <br>
+        <div class="grid">
+            <div class="movie-card2" id="4">
+                <img src="https://m.media-amazon.com/images/M/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Attack on Titan" />
+                <h3>Attack on Titan</h3>
+                <p>⭐ 9.1</p>
+            </div>
+            <div class="movie-card2" id="5">
+                <img src="https://m.media-amazon.com/images/M/MV5BMTNhMDJmNmYtNDQ5OS00ODdlLWE0ZDAtZTgyYTIwNDY3OTU3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Game of Thrones" />
+                <h3>Game of Thrones</h3>
+                <p>⭐ 9.2</p>
+            </div>
+            <div class="movie-card2" id="6">
+                <img src="https://m.media-amazon.com/images/M/MV5BOGM0NGY3ZmItOGE2ZC00OWIxLTk0N2EtZWY4Yzg3ZDlhNGI3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Peaky Blinders" />
+                <h3>Peaky Blinders</h3>
+                <p>⭐ 8.7</p>
+            </div>
+            <div class="movie-card2" id="7">
+                <img src="https://m.media-amazon.com/images/M/MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="The Godfather" />
+                <h3>The Godfather</h3>
+                <p>⭐ 9.2</p>
+            </div>
+            <div class="movie-card2" id="8">
+                <img src="https://m.media-amazon.com/images/M/MV5BOWJhYjdjNWEtMWFmNC00ZjNkLThlZGEtN2NkM2U3NTVmMjZkXkEyXkFqcGc@._V1_.jpg" alt="Arcane" />
+                <h3>Arcane</h3>
+                <p>⭐ 9.0</p>
+            </div>
+        </div>
+        <br>
+    </section>
+  
+    
+    
+    <!-- Movies Section -->
+    <section class="movie-carousel-section" id="Movies">
+        <h2>Explore Movies</h2>
+        <br>
+        <div class="movie-carousel">
+            <div class="carousel" id="carousel">
+                <div class="movie-card active" id="9">
+                    <img src="https://cmero-ott-images-svod.ssl.cdn.cra.cz/r1920x1080n/d2747e72-c760-4321-adcf-69e00923449c" alt="John Wick Poster" />
+                    <h3>John Wick</h3>
+                    <p>⭐ 7.4 | Action</p>
+                </div>
+                <div class="movie-card" id="10">
+                    <img src="https://images.squarespace-cdn.com/content/v1/6058f3b0dbb27b03bbd36be9/1616442358480-QB4FPW98SIE28C82E87X/interstellar_ron_burnett_critical_approaches" alt="Interstellar" />
+                    <h3>Interstellar</h3>
+                    <p>⭐ 8.6 | Sci-Fi</p>
+                </div>
+                <div class="movie-card" id="11">
+                    <img src="https://reporter.rit.edu/wp-content/uploads/2015/04/85-1033-370306719.jpg" alt="Whiplash" />
+                    <h3>Whiplash</h3>
+                    <p>⭐ 8.5 | Drama</p>
+                </div>
+                <div class="movie-card" id="12">
+                    <img src="https://musicart.xboxlive.com/7/a3e95100-0000-0000-0000-000000000002/504/image.jpg" alt="Inglourious Basterds" />
+                    <h3>Inglourious Basterds</h3>
+                    <p>⭐ 8.3 | War</p>
+                </div>
+            </div>
+            
+            <button class="carousel-control prev" id="prevBtn">&#10094;</button>
+            <button class="carousel-control next" id="nextBtn">&#10095;</button>
+            
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+    </section>
+
+    <!-- TV Shows Section -->
+    <section class="shows" id="TVShows">
+        <h2>TV Shows</h2>
+        <div class="grid1">
+            <div class="movie-card3" id="1">
+                <img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Breaking Bad Poster" />
+                <h3>Breaking Bad</h3>
+                <p>⭐ 9.5</p>
+            </div>
+            <div class="movie-card3" id="13">
+                <img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p10492751_b_v13_al.jpg" alt="Better Call Saul" />
+                <h3>Better Call Saul</h3>
+                <p>⭐ 9.0</p>
+            </div>
+            <div class="movie-card3" id="4">
+                <img src="https://m.media-amazon.com/images/M/MV5BZjliODY5MzQtMmViZC00MTZmLWFhMWMtMjMwM2I3OGY1MTRiXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Attack on Titan" />
+                <h3>Attack on Titan</h3>
+                <p>⭐ 9.1</p>
+            </div>
+            <div class="movie-card3" id="6">
+                <img src="https://m.media-amazon.com/images/M/MV5BOGM0NGY3ZmItOGE2ZC00OWIxLTk0N2EtZWY4Yzg3ZDlhNGI3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Peaky Blinders" />
+                <h3>Peaky Blinders</h3>
+                <p>⭐ 8.7</p>
+            </div>
+        </div>
+        <br>
+        <div class="grid1">
+            <div class="movie-card3" id="8">
+                <img src="https://m.media-amazon.com/images/M/MV5BOWJhYjdjNWEtMWFmNC00ZjNkLThlZGEtN2NkM2U3NTVmMjZkXkEyXkFqcGc@._V1_.jpg" alt="Arcane" />
+                <h3>Arcane</h3>
+                <p>⭐ 9.0</p>
+            </div>
+            <div class="movie-card3" id="5">
+                <img src="https://m.media-amazon.com/images/M/MV5BMTNhMDJmNmYtNDQ5OS00ODdlLWE0ZDAtZTgyYTIwNDY3OTU3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Game of Thrones" />
+                <h3>Game of Thrones</h3>
+                <p>⭐ 9.2</p>
+            </div>
+            <div class="movie-card3" id="2">
+                <img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/invincible_2021.png" alt="Invincible Poster" />
+                <h3>Invincible</h3>
+                <p>⭐ 8.7</p>
+            </div>
+            <div class="movie-card3" id="14">
+                <img src="https://images.justwatch.com/poster/22614303/s332/sezon-1" alt="Young Sheldon" />
+                <h3>Young Sheldon</h3>
+                <p>⭐ 7.7</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer class="footer">
+        <p>&copy; 2025 Light Movies. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/facebook-new.png" alt="Facebook" /></a>
+            <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/twitter-squared.png" alt="Twitter" /></a>
+            <a href="#"><img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new.png" alt="Instagram" /></a>
+        </div>
+    </footer>  
+
+    <script src="js/script.js"></script>
+</body>
+</html>

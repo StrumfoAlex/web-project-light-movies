@@ -1,0 +1,67 @@
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+}
+.page-title {
+    text-align: center;
+    color: var(--highlight-color);
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+.movie-list-item {
+    display: flex;
+    background-color: var(--input-bg);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    gap: 20px;
+}
+.movie-list-item-poster img {
+    width: 150px;
+    height: auto;
+    border-radius: 6px;
+    display: block;
+}
+.movie-list-item-info {
+    flex: 1;
+}
+.movie-list-item-info h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: var(--highlight-color);
+    font-size: 1.5rem;
+}
+.movie-list-item-info .release-year {
+    font-size: 0.9em;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+.movie-list-item-info .description {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+.no-movies {
+    text-align: center;
+    font-size: 1.2em;
+    margin-top: 50px;
+}
+.movie-list-item-info h3 a {
+    text-decoration: none;
+    color: var(--highlight-color);
+}
+.movie-list-item-info h3 a:hover {
+    text-decoration: underline;
+}
+.movie-list-item:hover {
+    transform: scale(1.02);
+    cursor: pointer;
+    box-shadow: 0 2px 6px #f5c518;
+}

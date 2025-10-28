@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Light Movies</title>
+    <link rel="icon" href="images/iconita.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth-styles.css"> </head>
+<body class="dark">
+
+    <nav class="navbar">
+        <div class="navbar-logo">🎬 Light Movies</div>
+        <ul class="navbar-links">
+          <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-container">
+        <h2>Register New Account</h2>
+        <div id="message-area" style="color: red; margin-bottom: 15px;"></div>
+
+        <form action="php/signup_process.php" method="POST">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password (minimum 6 characters):</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password:</label>
+                <input type="password" id="confirm_password" name="confirm_password" required>
+            </div>
+            <button type="submit" class="auth-btn">Create account</button>
+        </form>
+        <p>Do you already have an account? <a href="login.html">Log in here</a>.</p>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; <?php echo date("Y"); ?> Light Movies. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            const messageArea = document.getElementById('message-area');
+            let messageText = '';
+
+            if (params.has('error')) {
+                const error = params.get('error');
+                if (error === 'emptyfields') messageText = 'All fields are required!';
+                else if (error === 'invalidemail') messageText = 'Invalid email address!';
+                else if (error === 'passwordshort') messageText = 'The password must be at least 6 characters long!';
+                else if (error === 'passwordsdontmatch') messageText = 'The passwords don\'t match!';
+                else if (error === 'userexists') messageText = 'The username or email already exists!';
+                else if (error === 'sqlerror') messageText = 'Database error. Please try again later.';
+                else messageText = 'An error occurred while registering. Please try again later.';
+            }
+            messageArea.textContent = messageText;
+        });
+    </script>
+
+</body>
+</html>

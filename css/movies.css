@@ -1,0 +1,101 @@
+:root {
+    --bg-color: #1a1a1a;
+    --text-color: #ffffff;
+    --highlight-color: #f5c518;
+    --input-bg: #2a2a2a;
+}
+
+.movie-carousel-section {
+    padding: 40px 30px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.movie-carousel-section h2 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.movie-carousel {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-carousel .movie-card {
+    transition: opacity 0.5s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    display: none;
+    position: absolute;
+    width: 100%;
+}
+
+.movie-carousel .movie-card img {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+}
+
+.movie-carousel .movie-card.active {
+    opacity: 1;
+    pointer-events: auto;
+    display: block;
+    position: relative;
+}
+
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    font-size: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 50%;
+    color: #000;
+}
+
+.carousel-control:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+#prevBtn {
+    left: 10px;
+}
+
+#nextBtn {
+    right: 10px;
+}
+
+.carousel-dots {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.carousel-dots button {
+    height: 12px;
+    width: 12px;
+    margin: 0 4px;
+    background-color: #bbb;
+    border: none;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.carousel-dots button.active {
+    background-color: #fff;
+}
